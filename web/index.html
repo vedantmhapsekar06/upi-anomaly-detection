@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPI payment check</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><text x='16' y='23' font-size='20' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>₹</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <strong class="brand"><span aria-hidden="true">₹</span> UPI payment check</strong>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-check" aria-controls="check" aria-selected="true">Check a statement</button>
+      <button role="tab" id="tab-model" aria-controls="model" aria-selected="false" tabindex="-1">Model numbers</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="check" role="tabpanel" aria-labelledby="tab-check">
+    <h1>Which payments don't look like you?</h1>
+    <p class="lead">Upload a UPI statement. Each payment is compared with the rest of your own payments, and the unusual ones are listed with reasons.</p>
+
+    <div id="drop" class="drop">
+      <div>
+        <p><strong id="filename">Drop your statement here</strong></p>
+        <p class="muted">CSV, Excel, or a Google Pay / PhonePe PDF, up to 20 MB. It is read in memory and not saved.</p>
+      </div>
+      <div class="actions">
+        <input id="file" type="file" accept=".csv,.txt,.xlsx,.pdf" class="sr">
+        <label for="file" class="btn primary">Choose file</label>
+        <button id="sample" class="btn">Try a sample</button>
+      </div>
+    </div>
+    <form id="pdf" class="card inline" hidden>
+      <label>PDF password, if it has one <input id="password" type="password" autocomplete="off"></label>
+      <button class="btn">Open PDF</button>
+    </form>
+    <p id="message" class="message" role="alert" hidden></p>
+    <details id="columns" class="card" hidden>
+      <summary>Columns used from your file</summary>
+      <form id="column-form"></form>
+    </details>
+    <p id="busy" class="muted" role="status" hidden>Checking payments…</p>
+
+    <div id="results" hidden>
+      <div class="row">
+        <h2 id="period"></h2>
+        <div class="segmented" role="group" aria-label="How many alerts">
+          <button data-level="balanced" aria-pressed="true">Balanced</button>
+          <button data-level="sensitive" aria-pressed="false">More alerts</button>
+        </div>
+      </div>
+      <p id="notime" class="note" hidden>This statement has dates but no times, so odd hours and rapid bursts can't be checked. Google Pay and PhonePe statements include times.</p>
+      <p id="skipped" class="note" hidden></p>
+      <div id="alert-tiles" class="tiles"></div>
+
+      <div class="card">
+        <div class="row"><h3>Every payment</h3><div id="legend" class="legend"></div></div>
+        <div id="timeline" class="chart"></div>
+      </div>
+
+      <h2>Payments to look at</h2>
+      <p class="muted"><b>Suspicious</b> resembles risky patterns the model learned. <b>Unusual for you</b> is rare by your own habits, whatever the cause. Neither means fraud.</p>
+      <div id="flagged"></div>
+
+      <h2>Your spending in numbers</h2>
+      <div id="spend-tiles" class="tiles"></div>
+      <div class="two">
+        <div class="card"><h3>Spent each month</h3><div id="monthly"></div></div>
+        <div class="card"><h3>Where most of it went</h3><div id="payees"></div></div>
+      </div>
+
+      <details class="card">
+        <summary>All payments</summary>
+        <button id="download" class="btn">Download as CSV</button>
+        <div class="scroll"><table id="all"></table></div>
+      </details>
+      <p class="muted">If you see a payment you didn't make, contact your bank or call the national cybercrime helpline on 1930.</p>
+    </div>
+  </section>
+
+  <section id="model" role="tabpanel" aria-labelledby="tab-model" hidden>
+    <h1>How good is it?</h1>
+    <p class="lead" id="model-intro"></p>
+    <div class="row wrap-row">
+      <div class="segmented" role="group" aria-label="Statement type">
+        <button data-mode="full" aria-pressed="true">Statement with times</button>
+        <button data-mode="date_only" aria-pressed="false">Dates only</button>
+      </div>
+      <div class="segmented" role="group" aria-label="How many alerts">
+        <button data-mlevel="balanced" aria-pressed="true">Balanced</button>
+        <button data-mlevel="sensitive" aria-pressed="false">More alerts</button>
+      </div>
+    </div>
+    <div id="model-tiles" class="tiles"></div>
+    <div class="two">
+      <div class="card"><h3>Incidents caught, by kind</h3><div id="kinds"></div></div>
+      <div class="card"><h3>What happened to each payment</h3><div class="scroll"><table id="confusion"></table></div></div>
+    </div>
+    <div class="card">
+      <h3>Compared with simpler methods</h3>
+      <p class="muted">PR-AUC sums up precision and recall across all thresholds. 1 is perfect; random guessing scores <span id="base"></span>.</p>
+      <div class="scroll"><table id="methods"></table></div>
+    </div>
+    <div class="card">
+      <h3>LightGBM in harder conditions</h3>
+      <div class="scroll"><table id="conditions"></table></div>
+      <p class="muted" id="novel"></p>
+    </div>
+    <p class="note">All of these numbers come from simulated users. They compare methods fairly but do not predict accuracy on real statements.</p>
+  </section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+# never commit a real statement
+my_statements/
+*.pdf
+.claude/
+*.log

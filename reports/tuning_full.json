@@ -1,0 +1,16 @@
+{
+  "tune_pr_auc": {
+    "zscore": 0.028013942270543057,
+    "rules": 0.07748789186888493,
+    "surprise": 0.07601170788930313,
+    "lightgbm, past payments only": 0.5306836488345827,
+    "lightgbm, whole statement, 31 leaves": 0.714232918922092,
+    "lightgbm, whole statement, 63 leaves": 0.711757545818094
+  },
+  "leaves": 31,
+  "trees": 424,
+  "thresholds": {
+    "balanced": 0.24515226938662607,
+    "sensitive": 0.1251715930512032
+  }
+}

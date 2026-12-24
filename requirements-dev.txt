@@ -1,0 +1,7 @@
+# training, charts and tests
+-r requirements.txt
+pyarrow==26.0.1
+matplotlib==3.11.2
+pytest==9.2.0
+reportlab==5.2.0
+httpx==0.29.0

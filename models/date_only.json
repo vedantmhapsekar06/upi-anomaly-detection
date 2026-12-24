@@ -1,0 +1,39 @@
+{
+  "features": [
+    "log_amount",
+    "amt_vs_median",
+    "amt_z",
+    "amt_vs_max",
+    "amt_vs_avg30d",
+    "new_payee",
+    "payee_count",
+    "payee_amt_ratio",
+    "payee_age_days",
+    "new_payee_rate",
+    "cnt_day",
+    "cnt_day_ratio",
+    "sum_day_ratio",
+    "new_payees_day",
+    "same_payee_day",
+    "payee_sum_day_ratio",
+    "amt_vs_day_max",
+    "days_left",
+    "share_larger",
+    "amt_vs_all_median",
+    "amt_vs_first_payments",
+    "payee_later_30d",
+    "payee_total",
+    "payee_others_ratio",
+    "day_total_cnt",
+    "day_total_ratio",
+    "payee_day_cnt",
+    "payee_day_sum_ratio",
+    "payee_week_cnt",
+    "payee_week_sum_ratio",
+    "payee_span_days"
+  ],
+  "thresholds": {
+    "balanced": 0.2840938957703609,
+    "sensitive": 0.09231859429642382
+  }
+}

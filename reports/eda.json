@@ -1,0 +1,133 @@
+{
+  "rows": 524844,
+  "anomaly_rate": 0.007535572474868723,
+  "features": [
+    {
+      "feature": "cnt_10m",
+      "roc_auc": 0.7383,
+      "pr_auc": 0.102
+    },
+    {
+      "feature": "sum_1h_ratio",
+      "roc_auc": 0.9118,
+      "pr_auc": 0.0803
+    },
+    {
+      "feature": "cnt_1h",
+      "roc_auc": 0.7318,
+      "pr_auc": 0.0784
+    },
+    {
+      "feature": "payee_age_days",
+      "roc_auc": 0.725,
+      "pr_auc": 0.0776
+    },
+    {
+      "feature": "payee_sum_day_ratio",
+      "roc_auc": 0.8829,
+      "pr_auc": 0.0588
+    },
+    {
+      "feature": "mins_since_last",
+      "roc_auc": 0.7171,
+      "pr_auc": 0.0383
+    },
+    {
+      "feature": "hour_share",
+      "roc_auc": 0.53,
+      "pr_auc": 0.0362
+    },
+    {
+      "feature": "amt_vs_avg30d",
+      "roc_auc": 0.8282,
+      "pr_auc": 0.0344
+    },
+    {
+      "feature": "amt_z",
+      "roc_auc": 0.8219,
+      "pr_auc": 0.0314
+    },
+    {
+      "feature": "sum_day_ratio",
+      "roc_auc": 0.7981,
+      "pr_auc": 0.0308
+    },
+    {
+      "feature": "payee_amt_ratio",
+      "roc_auc": 0.5346,
+      "pr_auc": 0.0307
+    },
+    {
+      "feature": "log_amount",
+      "roc_auc": 0.8083,
+      "pr_auc": 0.0303
+    },
+    {
+      "feature": "amt_vs_median",
+      "roc_auc": 0.8199,
+      "pr_auc": 0.0301
+    },
+    {
+      "feature": "amt_vs_max",
+      "roc_auc": 0.7952,
+      "pr_auc": 0.0279
+    },
+    {
+      "feature": "cnt_day_ratio",
+      "roc_auc": 0.6632,
+      "pr_auc": 0.0231
+    },
+    {
+      "feature": "same_payee_day",
+      "roc_auc": 0.6367,
+      "pr_auc": 0.0227
+    },
+    {
+      "feature": "amt_vs_day_max",
+      "roc_auc": 0.7274,
+      "pr_auc": 0.0176
+    },
+    {
+      "feature": "payee_count",
+      "roc_auc": 0.7579,
+      "pr_auc": 0.0162
+    },
+    {
+      "feature": "hour",
+      "roc_auc": 0.6457,
+      "pr_auc": 0.0156
+    },
+    {
+      "feature": "new_payees_day",
+      "roc_auc": 0.7142,
+      "pr_auc": 0.0131
+    },
+    {
+      "feature": "new_payee",
+      "roc_auc": 0.6117,
+      "pr_auc": 0.0112
+    },
+    {
+      "feature": "cnt_day",
+      "roc_auc": 0.581,
+      "pr_auc": 0.0101
+    },
+    {
+      "feature": "new_payee_rate",
+      "roc_auc": 0.5213,
+      "pr_auc": 0.0075
+    }
+  ],
+  "highly_correlated": {
+    "log_amount ~ amt_vs_median": 0.859,
+    "log_amount ~ amt_vs_avg30d": 0.889,
+    "amt_vs_median ~ amt_z": 0.987,
+    "amt_vs_median ~ amt_vs_max": 0.862,
+    "amt_vs_median ~ amt_vs_avg30d": 0.962,
+    "amt_vs_median ~ payee_sum_day_ratio": 0.863,
+    "amt_z ~ amt_vs_avg30d": 0.95,
+    "amt_z ~ payee_sum_day_ratio": 0.851,
+    "amt_vs_max ~ amt_vs_avg30d": 0.929,
+    "amt_vs_avg30d ~ payee_sum_day_ratio": 0.894
+  }
+}
